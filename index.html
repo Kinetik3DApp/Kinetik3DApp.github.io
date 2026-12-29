@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kinetik 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#1A1C20;--card:#22252B;--line:#343941;--ink:#F0F2F5;--soft:#A6AEB8;--or:#FF5500}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;text-wrap:balance}p{text-wrap:pretty}img,video{display:block;max-width:100%;height:auto}a{color:inherit}
+:focus-visible{outline:3px solid #ffb27a;outline-offset:3px}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}section{padding-block:clamp(56px,8vw,112px)}
+h1{font-size:clamp(40px,6.6vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+h2{font-size:clamp(31px,4.6vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:780;max-width:17em}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:700}.soft{color:var(--soft)}
+nav{display:flex;align-items:center;gap:24px;padding-block:14px;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:780;font-size:20px;letter-spacing:-.01em}.logo img{width:36px;height:36px}.logo b{background:var(--or);color:var(--bg);border-radius:99px;font-size:.66em;font-weight:800;padding:.2em .6em}
+nav a{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center}nav a:hover{color:#FF7A1A}
+.hero{padding:0;overflow:hidden}.hero video{width:min(1360px,100%);margin:-70px auto 0;-webkit-mask:radial-gradient(ellipse 58% 62% at 50% 42%,#000 62%,#0000 100%);mask:radial-gradient(ellipse 58% 62% at 50% 42%,#000 62%,#0000 100%);aspect-ratio:16/9}
+.lead{display:grid;justify-items:center;text-align:center;gap:22px;margin-top:max(-9.5vw,-142px);position:relative;padding-bottom:clamp(40px,6vw,72px)}.lead p{font-size:clamp(17px,1.7vw,21px);max-width:33em;color:#C9D0D8}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--or);color:var(--bg);font-weight:750;text-decoration:none;transition:transform .2s}.btn.two{background:var(--card);color:var(--ink)}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.film{padding-top:0}.film video{width:100%;aspect-ratio:16/9;border-radius:clamp(16px,2.4vw,30px);background:#111;box-shadow:0 40px 100px #0008}
+.head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(218px,24vw,280px);gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(20px,calc((100% - 1180px)/2)) 20px;scrollbar-color:#59616c transparent;scroll-padding-inline:max(20px,calc((100% - 1180px)/2))}
+.row figure{margin:0;scroll-snap-align:start}.row video{width:100%;aspect-ratio:9/16;border-radius:24px;background:#111}.row figcaption{padding:14px 4px 0;font-weight:680;letter-spacing:-.01em}.row figcaption span{display:block;font-weight:450;color:var(--soft);font-size:15px;letter-spacing:0}
+.two-up{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.two-up+.two-up{margin-top:clamp(48px,8vw,104px);grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.two-up img{border-radius:clamp(12px,1.6vw,20px);box-shadow:0 0 0 1px var(--line),0 40px 90px #0009}.two-up div{display:grid;gap:16px}.two-up h2{font-size:clamp(29px,3.4vw,44px)}
+.get{background:var(--or);color:var(--bg)}.get p{font-weight:550}
+.os{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.os div{background:var(--bg);color:var(--ink);border-radius:26px;padding:26px}.os h3{font-size:27px}.os p{color:var(--soft);font-weight:450}.os span{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;border-radius:99px;padding:0 20px;background:#2D3138;font-weight:680}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(28px,6vw,88px);align-items:start}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:680;font-size:18px;padding:18px 42px 18px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:'+';position:absolute;right:6px;top:12px;font-size:26px;font-weight:400;line-height:1.4;color:#FF7A1A;transition:transform .2s}[open]>summary::after{transform:rotate(45deg)}details p{padding:0 24px 20px 0;color:var(--soft)}
+.thanks{border-top:1px solid var(--line)}.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px);margin:0}.names div{padding:20px 0;border-bottom:1px solid var(--line)}.names dt{font-weight:700;font-size:20px;letter-spacing:-.015em}.names dd{margin:4px 0 0;color:var(--soft)}.built{margin-top:32px;color:var(--soft);max-width:62em}.built b{color:var(--ink);font-weight:650}
+footer{border-top:1px solid var(--line);padding-block:34px;color:var(--soft);font-size:14px}footer .in{display:grid;gap:8px}
+@media(max-width:820px){.two-up,.two-up+.two-up,.ask,.os,.names{grid-template-columns:minmax(0,1fr)}.two-up+.two-up img{order:-1}}
+@media(max-width:600px){nav a:not(.keep){display:none}.hero video{width:128%;max-width:none;margin:-6px 0 0 -14%}.lead{margin-top:-9vw}.lead p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="hero"><nav class="in"><span class="logo"><img src="icon.png" width="72" height="72" alt="">KINETIK <b>3D</b></span><a href="#video">Video</a><a href="#features">Features</a><a href="#credits">Credits</a><a class="keep" href="#download">Download</a></nav>
+<video id="logo" src="logo.mp4" poster="logo.webp" width="1600" height="900" muted playsinline preload="auto" aria-label="A nozzle moves back and forth and prints the Kinetik 3D logo as thick standing letters"></video>
+<div class="lead in"><h1>Made for the maker in&nbsp;you.</h1><p>Kinetik 3D is a slicer with modeling built in. Draw a part, get it ready, and print it, all in one app on your own computer. Coming soon.</p><div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn two" href="#features">See what it does</a></div></div></header>
+<section class="film" id="video"><div class="in"><video src="kinetik-3d.mp4" poster="film.webp" width="1920" height="1080" controls playsinline preload="metadata" aria-label="A 55-second tour of Kinetik 3D, with a voice and soft piano"></video></div></section>
+<section id="features" style="padding-top:0"><div class="in head"><h2>One feature at a time</h2><p class="soft">Nine short videos. Press play on any of them.</p></div>
+<div class="row" tabindex="0" role="group" aria-label="Short feature videos">
+<figure><video src="s-design.mp4" poster="s-design.webp" width="540" height="960" controls playsinline preload="none" aria-label="Design a part, a short video with voice"></video><figcaption>Design a part<span>Change one number, and the whole part follows.</span></figcaption></figure>
+<figure><video src="s-joints.mp4" poster="s-joints.webp" width="540" height="960" controls playsinline preload="none" aria-label="Joints and connectors, a short video with voice"></video><figcaption>Joints and connectors<span>64 of them, with both halves made to fit.</span></figcaption></figure>
+<figure><video src="s-fins.mp4" poster="s-fins.webp" width="540" height="960" controls playsinline preload="none" aria-label="Print fins, a short video with voice"></video><figcaption>Print fins<span>Slim supports for tall, tilted parts.</span></figcaption></figure>
+<figure><video src="s-tabs.mp4" poster="s-tabs.webp" width="540" height="960" controls playsinline preload="none" aria-label="Corner tabs, a short video with voice"></video><figcaption>Corner tabs<span>Extra hold for big, flat parts.</span></figcaption></figure>
+<figure><video src="s-color.mp4" poster="s-color.webp" width="540" height="960" controls playsinline preload="none" aria-label="Color any letter, a short video with voice"></video><figcaption>Color any letter<span>Or one face, or the whole part.</span></figcaption></figure>
+<figure><video src="s-layers.mp4" poster="s-layers.webp" width="540" height="960" controls playsinline preload="none" aria-label="See every layer, a short video with voice"></video><figcaption>See every layer<span>Time, filament and cost before you print.</span></figcaption></figure>
+<figure><video src="s-render.mp4" poster="s-render.webp" width="540" height="960" controls playsinline preload="none" aria-label="Realistic renders, a short video with voice"></video><figcaption>Realistic renders<span>See the part before you print it.</span></figcaption></figure>
+<figure><video src="s-drawing.mp4" poster="s-drawing.webp" width="540" height="960" controls playsinline preload="none" aria-label="Build drawings, a short video with voice"></video><figcaption>Build drawings<span>Views and sizes, saved as a PDF.</span></figcaption></figure>
+<figure><video src="s-print.mp4" poster="s-print.webp" width="540" height="960" controls playsinline preload="none" aria-label="Watch it print, a short video with voice"></video><figcaption>Watch it print<span>Follow every move in 3D.</span></figcaption></figure>
+</div></section>
+<section style="padding-top:0"><div class="in">
+<div class="two-up"><img src="model.webp" width="1440" height="900" loading="lazy" alt="The Model screen: a part with its bodies, sketches and steps listed on the left and the modeling tools along the bottom"><div><h2>Design it here</h2><p class="soft">Sketches, holes, fillets, threads, patterns and joints are part of the app. Change one size and the part follows.</p></div></div>
+<div class="two-up"><div><h2>Know the time and the cost before you start</h2><p class="soft">Play the print back layer by layer. The time, the filament and the cost stay in view, and every setting you changed is marked, with one click to undo it.</p></div><img src="preview.webp" width="1440" height="900" loading="lazy" alt="The Preview screen: a tilted part half printed, a print time of 55 minutes 52 seconds, 20.8 grams of filament and a cost of 42 cents"></div></div></section>
+<section class="get" id="download"><div class="in"><div class="head"><h2>Download for your computer</h2><p>Coming soon. Nothing else to install: the slicer is included.</p></div>
+<div class="os"><div><h3>Windows</h3><p>64-bit</p><span>Coming soon</span></div><div><h3>Mac</h3><p>Apple silicon or Intel</p><span>Coming soon</span></div><div><h3>Linux</h3><p>64-bit</p><span>Coming soon</span></div></div></div></section>
+<section><div class="in ask"><h2>Before you download</h2><div>
+<details open><summary>Which printers does it work with?</summary><p>It has profiles for about 300 printers from many makers. It was built and tuned on an Elegoo Centauri Carbon. The other printers have not been tested on the real machines yet, so start with a small print. You can also import a profile of your own.</p></details>
+<details><summary>Windows says it doesn't know this app. What do I do?</summary><p>That message appears for apps without a paid signing certificate. If you downloaded it from this page, choose More info, then Run anyway.</p></details>
+<details><summary>My Mac won't open it. What do I do?</summary><p>Open System Settings, then Privacy &amp; Security, and choose Open Anyway. Allow it to find devices on your network so it can reach your printer.</p></details>
+<details><summary>Do I need another slicer?</summary><p>No. Kinetik 3D slices on its own. If you already have Elegoo Slicer or OrcaSlicer, it can use that engine instead.</p></details>
+<details><summary>Do my files leave my computer?</summary><p>Modeling and slicing happen on your computer. Prints go to your printer over your own network.</p></details>
+<details><summary>Can I see the source code?</summary><p>Yes. The app is open source under the AGPL license, and the link will be here when the downloads open.</p></details></div></div></section>
+<section class="thanks" id="credits"><div class="in"><div class="head"><h2>With thanks</h2><p class="soft">Many of the ideas here came from other people. These are the ones we learned the most from.</p></div>
+<dl class="names">
+<div><dt>Autodesk Fusion</dt><dd>For the way of working: sketch, extrude, and a timeline you can go back and change.</dd></div>
+<div><dt>Slant 3D</dt><dd>For showing how to design parts that print well, and for ideas about print fins.</dd></div>
+<div><dt>Clough42</dt><dd>For tests and explanations of printed fins that shaped ours.</dd></div>
+<div><dt>PrintFins</dt><dd>For the idea of slim fins that hold a tilted part and snap off.</dd></div>
+<div><dt>Gridfinity</dt><dd>Zack Freedman's open storage system, which the bin and baseplate maker follows.</dd></div>
+<div><dt>OrcaSlicer</dt><dd>For the slicing engine and many printer and filament profiles. It builds on Bambu Studio, PrusaSlicer and Slic3r.</dd></div>
+<div><dt>Elegoo Slicer</dt><dd>For printer profiles, plate artwork and test prints.</dd></div>
+<div><dt>CNC Kitchen</dt><dd>For the surface texture method behind BumpMesh.</dd></div>
+</dl><p class="built"><b>Also built with</b> three-slicer, Manifold, Open Cascade, three.js, three-mesh-bvh, Preact, fflate and the Inter typeface. Thank you to everyone who made them.</p>
+<p class="built">None of these people or companies made, sponsored or endorsed Kinetik 3D.</p></div></section>
+<footer><div class="in"><span>Kinetik 3D is an independent project, not made or endorsed by any printer maker. Product names belong to their owners.</span><span>Open source under AGPL-3.0-or-later.</span><span>Piano samples: Salamander Grand Piano by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0), modified. Prints shown are simulated.</span></div></footer>
+<script>
+const v=document.getElementById('logo');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{});
+const all=[...document.querySelectorAll('video[controls]')];for(const a of all)a.addEventListener('play',()=>all.forEach(b=>b!==a&&b.pause()));
+</script></body></html>
